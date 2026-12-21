@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- The ML model is trained in Python by `ml/train_model.py`, which writes `src/lib/model.json`; the site computes prices from that file in `src/lib/predict.ts`. Why: Flask cannot run on this hosting, and every price and score must come from the trained model, so never hand-edit `model.json`.

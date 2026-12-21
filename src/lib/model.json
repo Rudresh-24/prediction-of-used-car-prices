@@ -1,0 +1,293 @@
+{
+ "selectedModel": "Linear Regression",
+ "results": [
+  {
+   "model": "Linear Regression",
+   "mse": 13266236376.835337,
+   "r2": 0.9099730402070988
+  },
+  {
+   "model": "Lasso Regression",
+   "mse": 21036982898.19197,
+   "r2": 0.8572394189472999
+  }
+ ],
+ "dataset": {
+  "rowsRaw": 8128,
+  "rowsClean": 6757,
+  "trainRows": 5405,
+  "testRows": 1352
+ },
+ "intercept": 13.006602632009242,
+ "numeric": {
+  "year": {
+   "mean": 2013.3574468085105,
+   "scale": 4.053102939102305,
+   "coef": 0.4225216973334164
+  },
+  "km_driven": {
+   "mean": 74574.71008325624,
+   "scale": 57520.38420271766,
+   "coef": -0.018323846732004358
+  }
+ },
+ "categorical": {
+  "car_name": {
+   "Audi A4": 1.0367204724041228,
+   "Audi Q3": 1.0787049327598204,
+   "Audi Q7": 1.3383091796173276,
+   "BMW 3": 1.0985160444804276,
+   "BMW 5": 1.3085179934711468,
+   "BMW X1": 1.1025877903388481,
+   "Chevrolet Aveo": -0.7620060648676537,
+   "Chevrolet Beat": -0.801261481446521,
+   "Chevrolet Captiva": 0.37777257939086856,
+   "Chevrolet Cruze": -0.022636160855220827,
+   "Chevrolet Enjoy": -0.2881483593273892,
+   "Chevrolet Optra": -0.08267378283720331,
+   "Chevrolet Sail": -0.426088171922624,
+   "Chevrolet Spark": -0.9076906776771282,
+   "Chevrolet Tavera": 0.10972063291993263,
+   "Datsun GO": -0.5477964999688035,
+   "Datsun RediGO": -0.8740947686177333,
+   "Fiat Avventura": -0.15611206155906024,
+   "Fiat Grande": -0.35235272109244714,
+   "Fiat Linea": -0.3418893008670027,
+   "Fiat Punto": -0.5236345761220639,
+   "Ford Aspire": -0.10773004261009061,
+   "Ford Classic": -0.3009034033082225,
+   "Ford EcoSport": 0.14790050190593282,
+   "Ford Ecosport": 0.06925715668752032,
+   "Ford Endeavour": 0.8533416746376093,
+   "Ford Fiesta": -0.26293753161480266,
+   "Ford Figo": -0.36998772930175633,
+   "Ford Freestyle": -0.1344124285032065,
+   "Ford Ikon": -0.30419589680621556,
+   "Honda Accord": 0.3283463728591921,
+   "Honda Amaze": -0.14727577623183596,
+   "Honda BR-V": 0.30559492819569667,
+   "Honda BRV": 0.2827746678549292,
+   "Honda Brio": -0.23759038010144612,
+   "Honda CR-V": 0.5929173472810294,
+   "Honda City": 0.13914912597477005,
+   "Honda Civic": 0.06392642258512043,
+   "Honda Jazz": -0.026678019713419123,
+   "Honda Mobilio": 0.14249174470116704,
+   "Honda WR-V": 0.14575225963338503,
+   "Hyundai Accent": -0.4524526311111859,
+   "Hyundai Creta": 0.44194917181192933,
+   "Hyundai EON": -0.6376460191949769,
+   "Hyundai Elantra": 0.24676515793703813,
+   "Hyundai Elite": -0.0971357986277349,
+   "Hyundai Getz": -0.5987659331355643,
+   "Hyundai Grand": -0.22986223576383139,
+   "Hyundai Santa": 0.8173276974419305,
+   "Hyundai Santro": -0.5400966638198504,
+   "Hyundai Sonata": 0.24585546957099902,
+   "Hyundai Verna": 0.12898285954428662,
+   "Hyundai Xcent": -0.24971782146877608,
+   "Hyundai i10": -0.31729114933074914,
+   "Hyundai i20": -0.006216752156497689,
+   "Jaguar XF": 1.4841387466291494,
+   "Jeep Compass": 0.8361152725171408,
+   "Mahindra Bolero": 0.028597154733308164,
+   "Mahindra Jeep": 0.792064077956469,
+   "Mahindra KUV": -0.42819011923405537,
+   "Mahindra Marazzo": 0.31024898033958775,
+   "Mahindra Quanto": -0.28647005062306113,
+   "Mahindra Renault": -0.4385942916480523,
+   "Mahindra Scorpio": 0.3249048231066674,
+   "Mahindra TUV": 0.042203857239481606,
+   "Mahindra Thar": 0.1438174289587152,
+   "Mahindra Verito": -0.4159927922783768,
+   "Mahindra XUV300": 0.2919595440283565,
+   "Mahindra XUV500": 0.5342128592280038,
+   "Mahindra Xylo": -0.22372420739596025,
+   "Maruti 800": -0.8314206053232766,
+   "Maruti A-Star": -0.3527291354052175,
+   "Maruti Alto": -0.6253692846336989,
+   "Maruti Baleno": -0.044613402149488626,
+   "Maruti Celerio": -0.4183992647096021,
+   "Maruti Ciaz": 0.14271017894517107,
+   "Maruti Eeco": -0.5037481506686854,
+   "Maruti Ertiga": 0.22848163462540905,
+   "Maruti Esteem": -0.5086740333676076,
+   "Maruti Estilo": -0.4482037677389095,
+   "Maruti Gypsy": 0.8268104507690559,
+   "Maruti Ignis": -0.32412934894439427,
+   "Maruti Omni": -0.8021326042626656,
+   "Maruti Ritz": -0.3391872465525916,
+   "Maruti S-Cross": 0.19458773920986774,
+   "Maruti SX4": -0.12661350420434966,
+   "Maruti Swift": -0.06946700320570005,
+   "Maruti Vitara": 0.121961501612383,
+   "Maruti Wagon": -0.4479633724994823,
+   "Maruti Zen": -0.523898324831428,
+   "Mercedes-Benz E-Class": 1.3522146966743398,
+   "Mercedes-Benz GLA": 1.1110911600578797,
+   "Mercedes-Benz New": 1.026151335519898,
+   "Mitsubishi Lancer": 0.003036881790337767,
+   "Mitsubishi Pajero": 0.9366921389344824,
+   "Nissan Micra": -0.41513105275218865,
+   "Nissan Sunny": -0.14115089322217,
+   "Nissan Terrano": 0.15442352419393762,
+   "Renault Duster": 0.07827812183777214,
+   "Renault Fluence": 0.16518374100399394,
+   "Renault KWID": -0.674119449834396,
+   "Renault Lodgy": 0.046742182654847315,
+   "Renault Pulse": -0.5517952285981066,
+   "Renault Triber": -0.14720542708652426,
+   "Skoda Fabia": -0.42032794381314276,
+   "Skoda Octavia": 0.08614286601705728,
+   "Skoda Rapid": -0.027782792337584853,
+   "Tata Aria": 0.10604784622412128,
+   "Tata Bolt": -0.3302110292233993,
+   "Tata Hexa": 0.5628364242592637,
+   "Tata Indica": -0.899413106103931,
+   "Tata Indigo": -0.6279708842344063,
+   "Tata Manza": -0.5051422692965741,
+   "Tata Nano": -1.6075524716514922,
+   "Tata New": -0.04986787687693954,
+   "Tata Nexon": 0.06718455109286127,
+   "Tata Safari": 0.028020011369672172,
+   "Tata Sumo": -0.31266151632693606,
+   "Tata Tiago": -0.4514466892410671,
+   "Tata Tigor": -0.29438038828589425,
+   "Tata Zest": -0.3499798266174484,
+   "Toyota Corolla": 0.2714415362308266,
+   "Toyota Etios": -0.10315139791968939,
+   "Toyota Fortuner": 1.1512053641576023,
+   "Toyota Innova": 0.6916407438213629,
+   "Toyota Platinum": -0.0726147337161765,
+   "Toyota Qualis": 0.3687031408227942,
+   "Volkswagen Ameo": -0.199576428509242,
+   "Volkswagen Jetta": 0.13839204032930874,
+   "Volkswagen Passat": 0.5767469945127682,
+   "Volkswagen Polo": -0.15486532993997354,
+   "Volkswagen Vento": -0.025023650184053493
+  },
+  "fuel": {
+   "CNG": -0.03970197736337238,
+   "Diesel": 0.05728750332938196,
+   "LPG": 0.041627213847604726,
+   "Petrol": -0.05921273981401393
+  },
+  "seller_type": {
+   "Dealer": 0.024227310856282852,
+   "Individual": -0.0243446405211389,
+   "Trustmark Dealer": 0.00011732966471242927
+  },
+  "transmission": {
+   "Automatic": 0.06288383769368514,
+   "Manual": -0.06288383769355636
+  },
+  "owner": {
+   "First Owner": 0.07621113713967687,
+   "Fourth & Above Owner": -0.0451770113183299,
+   "Second Owner": 0.002866328429792305,
+   "Third Owner": -0.03390045425081927
+  }
+ },
+ "ranges": {
+  "yearMin": 1991,
+  "yearMax": 2020
+ },
+ "samples": [
+  {
+   "input": {
+    "year": 2008,
+    "km_driven": 120000,
+    "car_name": "Maruti Swift",
+    "fuel": "Diesel",
+    "seller_type": "Individual",
+    "transmission": "Manual",
+    "owner": "Second Owner"
+   },
+   "price": 227998.7059225637
+  },
+  {
+   "input": {
+    "year": 2010,
+    "km_driven": 40000,
+    "car_name": "Mahindra Xylo",
+    "fuel": "Diesel",
+    "seller_type": "Individual",
+    "transmission": "Manual",
+    "owner": "Second Owner"
+   },
+   "price": 246919.09034173386
+  },
+  {
+   "input": {
+    "year": 2015,
+    "km_driven": 22000,
+    "car_name": "Honda City",
+    "fuel": "Petrol",
+    "seller_type": "Individual",
+    "transmission": "Manual",
+    "owner": "First Owner"
+   },
+   "price": 575791.2139516476
+  },
+  {
+   "input": {
+    "year": 2017,
+    "km_driven": 28000,
+    "car_name": "Tata Tiago",
+    "fuel": "Petrol",
+    "seller_type": "Individual",
+    "transmission": "Manual",
+    "owner": "Second Owner"
+   },
+   "price": 364448.79841711797
+  },
+  {
+   "input": {
+    "year": 2008,
+    "km_driven": 100000,
+    "car_name": "Tata Indigo",
+    "fuel": "Diesel",
+    "seller_type": "Individual",
+    "transmission": "Manual",
+    "owner": "First Owner"
+   },
+   "price": 141252.93295421838
+  },
+  {
+   "input": {
+    "year": 2017,
+    "km_driven": 60000,
+    "car_name": "Maruti Ciaz",
+    "fuel": "Diesel",
+    "seller_type": "Individual",
+    "transmission": "Manual",
+    "owner": "First Owner"
+   },
+   "price": 790127.2320258025
+  },
+  {
+   "input": {
+    "year": 2017,
+    "km_driven": 57900,
+    "car_name": "Honda BRV",
+    "fuel": "Diesel",
+    "seller_type": "Dealer",
+    "transmission": "Manual",
+    "owner": "First Owner"
+   },
+   "price": 954797.6255147355
+  },
+  {
+   "input": {
+    "year": 2018,
+    "km_driven": 53000,
+    "car_name": "Volkswagen Polo",
+    "fuel": "Diesel",
+    "seller_type": "Individual",
+    "transmission": "Manual",
+    "owner": "First Owner"
+   },
+   "price": 652685.174460316
+  }
+ ]
+}

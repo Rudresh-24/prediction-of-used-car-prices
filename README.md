@@ -1,29 +1,49 @@
-# Welcome to your Lovable project
+# Used Car Price Prediction
 
-This project was built with [Lovable](https://lovable.dev).
+College mini project. A website that estimates the selling price of a used car
+in India using a machine learning model trained on the Kaggle CarDekho dataset
+(`Car details v3.csv`).
 
-## Build with Lovable
+## Project structure
 
-Open your project in the [Lovable editor](https://lovable.dev) and keep building.
+| Path | What it is |
+| --- | --- |
+| `ml/Car details v3.csv` | The dataset |
+| `ml/train_model.py` | Cleans the data, trains Linear and Lasso Regression, compares them, saves the best |
+| `ml/car_price_model.joblib` | The saved model (Joblib) |
+| `src/lib/model.json` | The trained model's numbers and scores, written by the training script |
+| `src/lib/predict.ts` | Uses those numbers to calculate the price on the website |
+| `src/routes/` | The pages: Home, Predict, Model Evaluation |
 
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: connect the project to GitHub and every change made in Lovable is committed straight to your repository.
-- **Full ownership**: this code is yours. Push to your repository and your changes sync back into Lovable, ready for your next prompt.
+## How it works
 
-## Development
+1. `train_model.py` cleans the dataset (removes empty and duplicate rows, builds
+   the car name from brand + model, drops very rare cars).
+2. It splits the data 80:20 and trains Linear Regression and Lasso Regression
+   on `log(selling_price)`.
+3. It calculates MSE and R² on the test data (in rupees), picks the model with
+   the higher R², saves it with Joblib and writes `src/lib/model.json`.
+4. The website reads `model.json`, so every price and score shown comes from
+   the trained model.
 
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+## Setup
 
-```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
+Train the model (optional, the trained files are already included):
+
+```bash
+pip install pandas numpy scikit-learn joblib
+python ml/train_model.py
 ```
 
-## Built with
+Run the website:
 
-- TanStack Start
-- TypeScript
-- React
-- Tailwind CSS
+```bash
+bun install
+bun run dev
+```
+
+Run the tests:
+
+```bash
+bunx vitest run
+```
