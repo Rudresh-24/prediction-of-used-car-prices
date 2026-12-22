@@ -1,0 +1,5 @@
+# Python dependencies for training and evaluating the ML models (ml/train_model.py)
+pandas
+numpy
+scikit-learn
+joblib

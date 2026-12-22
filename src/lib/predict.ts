@@ -2,6 +2,9 @@
 // All numbers come from src/lib/model.json, which is written by ml/train_model.py.
 import model from "./model.json";
 
+/**
+ * Input features collected by the `/predict` form and expected by the trained model.
+ */
 export type CarInput = {
   car_name: string;
   year: number;
@@ -29,8 +32,15 @@ export const options = {
   owner: ["First Owner", "Second Owner", "Third Owner", "Fourth & Above Owner"],
 };
 
-// Same steps as the Python pipeline: scale the numbers, add the one-hot
-// weights, then turn log(price) back into rupees.
+/**
+ * Predicts the resale price (in INR) for a used car using the trained weights
+ * exported to `src/lib/model.json`.
+ *
+ * Mirrors the Python scikit-learn pipeline:
+ * 1. Standardizes `year` and `km_driven` using the training mean and scale.
+ * 2. Adds the learned coefficient for each matching one-hot categorical value.
+ * 3. Exponentiates the resulting `log(price)` back into Indian Rupees.
+ */
 export function predictPrice(input: CarInput): number {
   const { year, km_driven } = model.numeric;
   let logPrice = model.intercept;
@@ -44,6 +54,7 @@ export function predictPrice(input: CarInput): number {
   return Math.exp(logPrice);
 }
 
+/** Formats a numeric rupee amount using the Indian numbering system (e.g. ₹4,50,000). */
 export function formatRupees(value: number): string {
   return "₹" + Math.round(value).toLocaleString("en-IN");
 }

@@ -1,9 +1,22 @@
 """
-Used Car Price Prediction - model training script
-Dataset: Kaggle CarDekho "Car details v3.csv"
+Used Car Price Prediction - model training script.
 
-Run:  python ml/train_model.py
-Needs: pandas, numpy, scikit-learn, joblib
+Dataset: Kaggle CarDekho ("Car details v3.csv")
+
+Pipeline overview:
+1. Load raw listings and keep the columns used by the web prediction form.
+2. Clean rows (drop missing values, duplicates, "Test Drive Car", and rare car models).
+3. Split into 80% training and 20% test sets using log-transformed selling prices.
+4. Train Linear Regression and Lasso Regression pipelines (StandardScaler + OneHotEncoder).
+5. Evaluate both models on the test set in Indian Rupees (MSE and R2).
+6. Select the model with the higher R2 score, save it to `ml/car_price_model.joblib`,
+   and export its learned weights to `src/lib/model.json` for the web app.
+
+Run:
+    python ml/train_model.py
+
+Requirements:
+    pandas, numpy, scikit-learn, joblib (see ml/requirements.txt)
 """
 import json
 import os
@@ -55,6 +68,11 @@ X_train, X_test, y_train, y_test = train_test_split(
 
 
 def build(model):
+    """Build a preprocessing + regression pipeline for numeric and categorical features.
+
+    Numeric columns (`year`, `km_driven`) are standardized to zero mean and unit
+    variance, while categorical columns are one-hot encoded (ignoring unseen labels).
+    """
     pre = ColumnTransformer([
         ("num", StandardScaler(), NUMERIC),
         ("cat", OneHotEncoder(handle_unknown="ignore"), CATEGORICAL),
